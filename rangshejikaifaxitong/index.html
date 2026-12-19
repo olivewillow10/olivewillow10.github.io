@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计开发系统_企业级设计开发系统平台_前端设计开发系统</title>
+<meta name="description" content="设计开发系统品牌官网，提供企业级设计开发系统平台、组件化前端设计开发系统与全链路协作方案，助力团队统一设计规范、提升交付效率。">
+<meta name="keywords" content="设计开发系统,设计开发系统平台,前端设计开发系统">
+<meta name="author" content="设计开发系统">
+<meta property="og:title" content="设计开发系统_企业级设计开发系统平台_前端设计开发系统">
+<meta property="og:description" content="设计开发系统品牌官网，提供企业级设计开发系统平台、组件化前端设计开发系统与全链路协作方案。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "设计开发系统",
+  "url": "https://www.example.com/",
+  "description": "设计开发系统是一个面向企业团队的设计开发系统平台，覆盖设计令牌、组件库、前端研发与发布交付全流程。",
+  "foundingDate": "2016",
+  "areaServed": "中国",
+  "sameAs": ["https://www.example.com/blog", "https://www.example.com/docs"]
+}
+</script>
+<style>
+:root{
+  --brand:#2f5bd3;
+  --brand-dark:#1f3f9e;
+  --brand-light:#e8eeff;
+  --accent:#f0803c;
+  --ink:#1b2233;
+  --ink-soft:#46506a;
+  --line:#d9dfec;
+  --surface:#ffffff;
+  --bg:#f4f7fc;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(31,63,158,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1rem;z-index:200}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.06rem;color:var(--ink);letter-spacing:.5px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#5b8cf7);display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1rem;color:var(--ink);
+}
+.main-nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.95rem;font-weight:500;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.6rem 1.15rem;border-radius:10px;border:1px solid transparent;
+  font-weight:600;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,91,211,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(47,91,211,.45);outline-offset:2px}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(240,128,60,.16),transparent 60%),
+    linear-gradient(160deg,#eef3ff 0%,#f8faff 60%,#ffffff 100%);
+  padding:4rem 0 3.2rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+.eyebrow{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  padding:.3rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.5px;
+  margin-bottom:1rem;
+}
+h1{font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{font-size:1.06rem;color:var(--ink-soft);margin:0 0 1.6rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;list-style:none;margin:0;padding:0}
+.hero-stats li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.85rem 1rem}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.hero-stats span{font-size:.85rem;color:var(--ink-soft)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.visual-badge{
+  position:absolute;left:-14px;bottom:18px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.65rem .9rem;box-shadow:var(--shadow);font-size:.85rem;font-weight:600;
+}
+.visual-badge b{color:var(--brand)}
+
+/* sections */
+section{padding:3.4rem 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);margin:0 0 .7rem;line-height:1.35}
+.section-head p{color:var(--ink-soft);margin:0}
+h3{font-size:1.12rem;margin:0 0 .5rem}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.2rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfcdf5}
+.card p{color:var(--ink-soft);margin:.4rem 0 0;font-size:.95rem}
+.card .ico{
+  width:44px;height:44px;border-radius:11px;background:var(--brand-light);
+  color:var(--brand-dark);display:grid;place-items:center;font-weight:800;margin-bottom:.85rem;
+}
+
+/* feature list */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.check-list{list-style:none;margin:1rem 0 0;padding:0}
+.check-list li{position:relative;padding-left:1.7rem;margin-bottom:.7rem;color:var(--ink-soft)}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:.72rem;display:grid;place-items:center;font-weight:700;
+}
+
+/* filter */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;
+  font-size:.9rem;color:var(--ink-soft);font-weight:600;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 220px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row .hint{font-size:.85rem;color:var(--ink-soft);align-self:center}
+.no-result{padding:1.4rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);display:none}
+
+/* article cards */
+.article-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.article img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.article-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand-dark);background:var(--brand-light);border-radius:6px;padding:.15rem .55rem;margin-bottom:.6rem;align-self:flex-start}
+.article-meta{font-size:.82rem;color:#6b7690;margin:.6rem 0 0}
+.article-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.9rem;flex-wrap:wrap}
+.icon-btn{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:.35rem .65rem;
+  font-size:.85rem;color:var(--ink-soft);display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.icon-btn.liked{background:#ffe8dd;border-color:var(--accent);color:#b4541a}
+.icon-btn.saved{background:#e8eeff;border-color:var(--brand);color:var(--brand-dark)}
+
+/* faq */
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.2rem;
+  font-size:1rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7f9ff}
+.faq-q .arrow{transition:transform .22s;color:var(--brand);font-weight:800}
+.faq-item.open .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.2rem}
+.faq-a p{margin:0 0 1.1rem;color:var(--ink-soft);font-size:.95rem}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,#5b8cf7);
+  color:#fff;border-radius:18px;padding:2.4rem;display:grid;
+  grid-template-columns:1.4fr auto;gap:1.6rem;align-items:center;
+}
+.cta-band h2{margin:0 0 .5rem;font-size:clamp(1.3rem,2.2vw,1.8rem)}
+.cta-band p{margin:0;color:rgba(255,255,255,.86)}
+.cta-band .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:none}
+.cta-band .btn-primary:hover{background:#eef3ff}
+
+/* footer */
+.site-footer{background:#151c2e;color:#c2c9dc;padding:3rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.5px}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem}
+.site-footer a{color:#c2c9dc}
+.site-footer a:hover{color:#fff}
+.footer-logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.7rem}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#8d96ad;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:#151c2e;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .3s;z-index:300;
+}
+.toast.show{transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(21,28,46,.55);display:none;place-items:center;padding:1rem;z-index:250;
+}
+.modal-backdrop.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.modal h3{margin:0 0 .5rem}
+.modal p{color:var(--ink-soft);margin:0 0 1.1rem;font-size:.94rem}
+.modal-close{
+  margin-top:.2rem;background:var(--brand);color:#fff;border:none;border-radius:10px;padding:.6rem 1.1rem;font-weight:600;
+}
+.modal-close:hover{background:var(--brand-dark)}
+.modal label{display:block;font-size:.88rem;font-weight:600;margin:.5rem 0 .25rem}
+.modal input,.modal textarea{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:.92rem;font-family:inherit;
+}
+
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;box-shadow:0 8px 20px rgba(47,91,211,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;box-shadow:0 12px 25px rgba(31,63,158,.10);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.6rem .7rem}
+  .header-actions .btn-ghost{display:none}
+  section{padding:2.4rem 0}
+  .hero{padding:2.6rem 0 2.2rem}
+  .hero-stats{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{padding:1.7rem}
+  .visual-badge{left:8px;bottom:10px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="设计开发系统首页">
+      <span class="logo-mark" aria-hidden="true">DS</span>
+      <span>设计开发系统</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#platform">平台概览</a></li>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#articles">实践专栏</a></li>
+        <li><a href="#scenarios">适用场景</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系咨询</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="#articles">浏览专栏</a>
+      <a class="btn btn-primary" href="#contact">预约演示</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">企业级设计开发系统平台</span>
+        <h1>让<em>设计开发系统</em>成为团队统一交付的底座</h1>
+        <p class="lead">设计开发系统把设计规范、组件资产、前端工程与发布流程串联在同一套平台中。设计稿、令牌与代码保持同源，团队无需反复对齐细节，就能把界面从方案推进到可上线的版本。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">预约演示</a>
+          <a class="btn btn-ghost" href="#capability">查看能力清单</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>260+</strong><span>企业团队落地使用</span></li>
+          <li><strong>42%</strong><span>平均界面交付周期缩短</span></li>
+          <li><strong>1800+</strong><span>可复用组件与令牌</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1000&q=70" alt="设计开发系统平台界面中展示的组件库与设计令牌协作视图" width="1000" height="667" loading="eager">
+        <div class="visual-badge">设计令牌同步 <b>实时</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="container">
+      <div class="section-head">
+        <h2>一套设计开发系统，覆盖从规范到发布的完整链路</h2>
+        <p>过去设计交付与前端研发之间往往隔着文档、截图与口头约定，细节在传递中不断损耗。设计开发系统平台把这些环节收拢到同一条流水线，规范即资产，资产即代码，代码即组件。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="ico" aria-hidden="true">规</div>
+          <h3>规范统一</h3>
+          <p>色彩、间距、字号、圆角与动效统一定义为设计令牌，所有页面和组件引用同一份来源，避免同一产品出现多套视觉口径。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">库</div>
+          <h3>组件资产</h3>
+          <p>把高频交互沉淀为可配置组件，覆盖表单、导航、数据展示与反馈提示，支持按业务主题切换外观而不改动结构。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">联</div>
+          <h3>设计联调</h3>
+          <p>设计文件中的变更会实时同步到组件库预览环境，设计师与开发者面对的是同一份渲染结果，评审不再依赖静态截图。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">测</div>
+          <h3>质量校验</h3>
+          <p>内置可访问性对比度检查、响应式断点扫描与视觉回归比对，问题在合并前被识别，减少上线后的返工与客诉。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">发</div>
+          <h3>发布交付</h3>
+          <p>组件包按版本发布并生成变更日志，业务项目按需升级，回滚路径清晰，升级风险可控。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">协</div>
+          <h3>跨团队协作</h3>
+          <p>设计、前端、测试与产品在同一工作台共享进度与讨论记录，交付状态透明，减少重复沟通成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capability" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <h2>前端设计开发系统的四项关键能力</h2>
+        <p>一套成熟的前端设计开发系统不只是组件清单，而是把工程约束前置到设计阶段的做法。下面四项能力决定它能否长期被团队真正使用。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>令牌驱动的主题体系</h3>
+          <p>颜色、层级、字体与间距以令牌形式管理，产品线可以在不改动组件实现的前提下完成主题定制，多品牌并行时也不会互相污染样式。</p>
+          <ul class="check-list">
+            <li>语义化命名，令牌与组件解耦，替换成本低</li>
+            <li>浅色与深色主题同源生成，无额外维护量</li>
+            <li>令牌变更自动触发下游构建与预览刷新</li>
+            <li>对比度校验随令牌提交自动执行</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=900&q=70" alt="团队成员围绕前端设计开发系统讨论设计令牌与组件命名规范" width="900" height="600" loading="lazy">
+      </div>
+
+      <div class="split" style="margin-top:3rem;flex-direction:row-reverse">
+        <div>
+          <h3>响应式栅格与布局组件</h3>
+          <p>布局能力以组件形式提供，断点、栅格列数与容器宽度都有明确默认值。开发者不必为每个页面重新推导流式规则，页面天然适配移动端与宽屏。</p>
+          <ul class="check-list">
+            <li>移动优先的断点体系，最小宽度逐步递增</li>
+            <li>相对单位与弹性图片策略内置于基础样式</li>
+            <li>容器查询支持局部适配，卡片在不同区域自适应</li>
+            <li>与设计稿标注一致，减少还原误差</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=70" alt="设计开发系统在多尺寸设备上展示响应式栅格布局效果" width="900" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="articles">
+    <div class="container">
+      <div class="section-head">
+        <h2>实践专栏：设计开发系统的落地观察</h2>
+        <p>来自一线的实施记录与方法讨论，围绕设计开发系统平台建设、组件治理与效率提升展开，可按主题筛选或直接搜索标题。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="searchInput" class="skip">搜索专栏文章</label>
+        <input id="searchInput" type="search" placeholder="输入关键词，如：令牌、组件、响应式" autocomplete="off">
+        <span class="hint" id="resultCount">共 6 篇文章</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="文章主题筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="token" role="tab" aria-selected="false">设计令牌</button>
+        <button class="chip" data-filter="component" role="tab" aria-selected="false">组件治理</button>
+        <button class="chip" data-filter="frontend" role="tab" aria-selected="false">前端工程</button>
+        <button class="chip" data-filter="collab" role="tab" aria-selected="false">团队协作</button>
+      </div>
+
+      <div class="article-list" id="articleList">
+        <article class="article" data-cat="token" data-title="把设计令牌写进设计开发系统的第一周">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="设计开发系统中设计令牌配置文件与代码编辑界面" width="700" height="394" loading="lazy">
+          <div class="article-body">
+            <span class="tag">设计令牌</span>
+            <h3>把设计令牌写进设计开发系统的第一周</h3>
+            <p>从梳理历史色板开始，逐步归并重复变量，最终形成可被组件直接引用的令牌集合。文中记录了常见的命名分歧与取舍方式。</p>
+            <p class="article-meta">2026-11-18 · 阅读约 7 分钟</p>
+            <div class="article-actions">
+              <button class="icon-btn like-btn" data-count="128" aria-pressed="false">👍 128</button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="https://www.example.com/#articles">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="component" data-title="组件治理：设计开发系统如何避免组件膨胀">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=70" alt="设计开发系统的组件目录结构与版本管理代码" width="700" height="394" loading="lazy">
+          <div class="article-body">
+            <span class="tag">组件治理</span>
+            <h3>组件治理：设计开发系统如何避免组件膨胀</h3>
+            <p>组件数量一旦失控，查找成本会迅速上升。通过准入标准、合并周期与废弃机制，让组件库保持精简且可维护。</p>
+            <p class="article-meta">2026-11-06 · 阅读约 6 分钟</p>
+            <div class="article-actions">
+              <button class="icon-btn like-btn" data-count="96" aria-pressed="false">👍 96</button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="https://www.example.com/#articles">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="frontend" data-title="前端设计开发系统的构建性能优化清单">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=700&q=70" alt="前端设计开发系统在终端中执行构建与性能分析" width="700" height="394" loading="lazy">
+          <div class="article-body">
+            <span class="tag">前端工程</span>
+            <h3>前端设计开发系统的构建性能优化清单</h3>
+            <p>按需加载、样式体积控制与预览环境预热三项措施叠加，让组件库的日常构建时间明显下降，团队反馈更及时。</p>
+            <p class="article-meta">2026-10-27 · 阅读约 8 分钟</p>
+            <div class="article-actions">
+              <button class="icon-btn like-btn" data-count="154" aria-pressed="false">👍 154</button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="https://www.example.com/#articles">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="collab" data-title="设计与前端共用的设计开发系统评审方式">
+          <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=70" alt="设计师与前端工程师共同评审设计开发系统中的组件实现效果" width="700" height="394" loading="lazy">
+          <div class="article-body">
+            <span class="tag">团队协作</span>
+            <h3>设计与前端共用的设计开发系统评审方式</h3>
+            <p>用真实的渲染页面替代静态标注进行评审，问题定位更直接，改动意见也能落在具体组件上，减少往返次数。</p>
+            <p class="article-meta">2026-10-14 · 阅读约 5 分钟</p>
+            <div class="article-actions">
+              <button class="icon-btn like-btn" data-count="72" aria-pressed="false">👍 72</button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="https://www.example.com/#articles">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="token" data-title="多品牌并行时设计开发系统的主题隔离方案">
+          <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?auto=format&fit=crop&w=700&q=70" alt="设计开发系统多主题切换后的配色与组件对比展示" width="700" height="394" loading="lazy">
+          <div class="article-body">
+            <span class="tag">设计令牌</span>
+            <h3>多品牌并行时设计开发系统的主题隔离方案</h3>
+            <p>用作用域包裹令牌，让同一组件在不同品牌下呈现各自的外观，同时保持逻辑与无障碍标准一致。</p>
+            <p class="article-meta">2026-09-30 · 阅读约 6 分钟</p>
+            <div class="article-actions">
+              <button class="icon-btn like-btn" data-count="111" aria-pressed="false">👍 111</button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="https://www.example.com/#articles">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="frontend" data-title="在存量项目中渐进引入设计开发系统的路径">
+          <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=700&q=70" alt="团队在桌面梳理存量项目引入设计开发系统的改造计划" width="700" height="394" loading="lazy">
+          <div class="article-body">
+            <span class="tag">前端工程</span>
+            <h3>在存量项目中渐进引入设计开发系统的路径</h3>
+            <p>不必推倒重来，从新增页面开始替换，按模块逐步迁移，把改造节奏控制在业务可控范围内。</p>
+            <p class="article-meta">2026-09-12 · 阅读约 7 分钟</p>
+            <div class="article-actions">
+              <button class="icon-btn like-btn" data-count="88" aria-pressed="false">👍 88</button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="https://www.example.com/#articles">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的文章，试试更换关键词或切换筛选条件。</p>
+    </div>
+  </section>
+
+  <section id="scenarios" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <h2>设计开发系统平台适用的典型场景</h2>
+        <p>不同规模的团队对平台的诉求并不相同。以下场景来自多行业的落地经验，可帮助判断引入时机与推进节奏。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>多产品线统一视觉</h3>
+          <p>同一集团下的多条业务线共用令牌与基础组件，品牌规范落到位，新增产品不必从零搭建样式体系。</p>
+        </article>
+        <article class="card">
+          <h3>中后台系统提效</h3>
+          <p>表格、筛选、表单与弹窗类高频结构组件化后，业务需求的界面实现速度明显提升，代码重复率下降。</p>
+        </article>
+        <article class="card">
+          <h3>设计团队规模化</h3>
+          <p>设计系统让新人快速对齐规范，评审聚焦体验而非像素，团队扩张时质量不会随人数增长而波动。</p>
+        </article>
+        <article class="card">
+          <h3>跨端一致性保障</h3>
+          <p>网页与小程序共用设计意图与令牌定义，交互反馈标准统一，用户在不同入口获得一致的操作预期。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>关于设计开发系统的常见问题</h2>
+        <p>以下问题来自方案沟通与试用阶段的高频疑问，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">设计开发系统和普通组件库有什么区别？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>普通组件库侧重提供可调用的界面元素，而设计开发系统平台还包含设计令牌、规范文档、预览环境、质量校验与发布流程。它解决的是一致性如何长期维持的问题，而不只是有没有可用组件。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">引入平台需要投入多少人力？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常建议由一名设计负责人与一名前端负责人共同推进，前两周完成令牌与基础组件梳理，之后按业务节奏逐步扩展。多数团队在前两个月即可看到交付效率变化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">存量项目可以直接接入吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。平台支持按模块渐进迁移，先在新增页面使用组件，再逐步替换旧实现。历史样式与平台样式可短时间共存，避免一次性改造带来的风险。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何保证响应式与无障碍要求？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台内置移动优先断点、相对单位策略与对比度校验规则，组件默认满足基本可访问性要求。配合视觉回归比对，改动引入的布局问题能在提交阶段被发现。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">版本升级会不会影响业务项目？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>组件包按语义化版本发布，破坏性变更需经过评审并提供迁移说明。业务项目可锁定版本并按计划升级，出现问题时支持快速回滚。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>从一次演示开始，了解设计开发系统如何进入你的团队</h2>
+          <p>我们会结合现有技术栈与协作方式，给出组件划分、令牌规划与迁移节奏建议，帮助团队判断合适的启动方式。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-primary" id="openModal">预约演示</button>
+          <button class="btn btn-ghost" id="copyPage" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">DS</span>设计开发系统</div>
+        <p style="font-size:.92rem;margin:0 0 .8rem">企业级设计开发系统平台，帮助设计、前端与产品团队围绕同一套规范协同交付。</p>
+        <p style="font-size:.88rem;color:#8d96ad">内容更新时间：2026 年 12 月</p>
+      </div>
+      <div>
+        <h4>平台</h4>
+        <ul>
+          <li><a href="#platform">平台概览</a></li>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#scenarios">适用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="#articles">实践专栏</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约演示</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>商务咨询：hello@example.com</li>
+          <li>服务时间：工作日 9:00–18:00</li>
+          <li>覆盖范围：全国远程支持</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 设计开发系统 · 保留所有权利</span>
+      <span>设计开发系统平台 | 前端设计开发系统 | 组件化交付方案</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">预约演示</h3>
+    <p>填写联系信息，我们会在一个工作日内与您沟通设计开发系统的落地方案。</p>
+    <label for="mName">姓名</label>
+    <input id="mName" type="text" placeholder="请输入姓名">
+    <label for="mMail">邮箱</label>
+    <input id="mMail" type="email" placeholder="name@company.com">
+    <label for="mNote">想了解的问题</label>
+    <textarea id="mNote" rows="3" placeholder="例如：组件迁移节奏、令牌管理方式"></textarea>
+    <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="modal-close" id="submitModal">提交预约</button>
+      <button class="modal-close" id="closeModal" style="background:#fff;color:var(--ink);border:1px solid var(--line)">关闭</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 文章筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var articles = Array.prototype.slice.call(document.querySelectorAll('.article'));
+  var searchInput = document.getElementById('searchInput');
+  var resultCount = document.getElementById('resultCount');
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function(a){
+      var matchCat = (currentFilter === 'all') || (a.dataset.cat === currentFilter);
+      var matchKw = !kw || a.dataset.title.toLowerCase().indexOf(kw) > -1 || a.textContent.toLowerCase().indexOf(kw) > -1;
+      var show = matchCat && matchKw;
+      a.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = '共 ' + visible + ' 篇文章';
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞切换 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = parseInt(btn.dataset.count, 10);
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        n -= 1;
+        btn.classList.remove('liked');
+        btn.setAttribute('aria-pressed','false');
+      } else {
+        n += 1;
+        btn.classList.add('liked');
+        btn.setAttribute('aria-pressed','true');
+        showToast('已点赞，感谢支持');
+      }
+      btn.dataset.count = n;
+      btn.textContent = '👍 ' + n;
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyText(text, tip){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(tip); }, function(){ showToast('复制失败，请手动复制'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast(tip); }catch(e){ showToast('复制失败，请手动复制'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.dataset.link, '链接已复制到剪贴板');
+    });
+  });
+  var copyPage = document.getElementById('copyPage');
+  copyPage.addEventListener('click', function(){
+    copyText(window.location.href, '页面链接已复制');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 弹窗 */
+  var backdrop = document.getElementById('modalBackdrop');
+  document.getElementById('openModal').addEventListener('click', function(){
+    backdrop.classList.add('show');
+    document.getElementById('mName').focus();
+  });
+  document.getElementById('closeModal').addEventListener('click', function(){
+    backdrop.classList.remove('show');
+  });
+  document.getElementById('submitModal').addEventListener('click', function(){
+    backdrop.classList.remove('show');
+    showToast('预约信息已提交，我们会尽快联系您');
+  });
+  backdrop.addEventListener('click', function(e){
+    if(e.target === backdrop) backdrop.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') backdrop.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
